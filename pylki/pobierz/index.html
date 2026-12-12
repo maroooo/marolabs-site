@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pobierz Pyłki | MaroLabs</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://marolabs.pl/pylki/">
+<link rel="icon" href="../../assets/pylki-icon.png" type="image/png">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<main class="dl">
+  <img src="../../assets/pylki-icon.png" width="80" height="80" alt="" style="border-radius:20px">
+  <h1>Pyłki</h1>
+  <p class="muted">Prognoza pylenia dla Twojej okolicy, dziennik objawów i zestawienie dla lekarza.</p>
+  <a id="ios" class="btn" href="#" hidden>Pobierz w App Store</a>
+  <a id="android" class="btn" href="#" hidden>Pobierz w Google Play</a>
+  <p id="soon" class="muted" hidden>Aplikacja będzie wkrótce dostępna w Google Play i App Store.</p>
+  <p class="muted" style="font-size:14px">Aplikacja nie zastępuje porady lekarza. <a class="link" href="../">Więcej o Pyłkach</a></p>
+</main>
+<script>
+  // Jeden adres dla kodu QR w zestawieniu dla lekarza (LINKS.appUrl): telefon z iOS trafia do App Store, z Androidem do Google Play,
+  // reszta widzi oba przyciski. Adresy sklepów uzupełnij po publikacji aplikacji (puste = jeszcze nie ma), tak samo jak w ../index.html.
+  // Google Play: https://play.google.com/store/apps/details?id=pl.marolabs.pylki
+  // App Store: https://apps.apple.com/app/id<numer aplikacji z App Store Connect>
+  var APP_STORE_URL = '';
+  var PLAY_URL = '';
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var ios = document.getElementById('ios'), android = document.getElementById('android'), soon = document.getElementById('soon');
+  if (APP_STORE_URL) { ios.href = APP_STORE_URL; ios.hidden = false; }
+  if (PLAY_URL) { android.href = PLAY_URL; android.hidden = false; }
+  if (!APP_STORE_URL && !PLAY_URL) soon.hidden = false;
+  // przekierowanie od razu na telefonie z jednym znanym sklepem; przyciski zostają jako zapas, gdyby przekierowanie nie zadziałało
+  if (isIOS && APP_STORE_URL) location.replace(APP_STORE_URL);
+  else if (isAndroid && PLAY_URL) location.replace(PLAY_URL);
+</script>
+</body>
+</html>
