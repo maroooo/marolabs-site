@@ -1,0 +1,159 @@
+/* Strony „Co dziś pyli w …” (generator: site-gen/ w repozytorium aplikacji). Dokładane do site.css; kolory poziomów z src/ui/tokens.ts. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.crumb a:not(.brand){text-decoration:none}.crumb a:not(.brand):hover{text-decoration:underline}
+.mascot{display:block;width:100%;overflow:visible}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-origin:60px 62px}
+@keyframes bob{50%{transform:translateY(-4px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}}
+
+/* tło pasa według poziomu dnia */
+.h0{background:linear-gradient(135deg,#E8F6EF,#B9E6D1);color:#17503B}
+.h1{background:linear-gradient(135deg,#F2F9E3,#D0E8A0);color:#34510F}
+.h2{background:linear-gradient(135deg,#FFF8DF,#FFE08F);color:#5A4200}
+.h3{background:linear-gradient(135deg,#C44F0C,#B8286A);color:#fff}
+.h4{background:linear-gradient(135deg,#D91F52,#7A1A6B);color:#fff}
+.hoff{background:linear-gradient(135deg,#34457E,#1B2550);color:#fff}
+.hnone{background:linear-gradient(135deg,#F4F7F8,#DCE5E8);color:#2F4145}
+@media (prefers-color-scheme:dark){
+.h0{background:linear-gradient(135deg,#1B4A3C,#0F2E28);color:#C2F0DD}
+.h1{background:linear-gradient(135deg,#33481F,#1D2A12);color:#DCF0B6}
+.h2{background:linear-gradient(135deg,#54441A,#2F2710);color:#FBE59A}
+.hnone{background:linear-gradient(135deg,#2A383B,#182325);color:#DCE7E9}
+}
+
+/* pas z odpowiedzią */
+.chero .site-header{padding-block:20px}
+.chero .brand-mark{background:#fff;color:#12211F}
+@media (prefers-color-scheme:light){.h0 .brand-mark,.h1 .brand-mark,.h2 .brand-mark,.hnone .brand-mark{background:#12211F;color:#fff}}
+.chero a:focus-visible{outline-color:currentColor}
+.headapp{border:1.5px solid currentColor;border-radius:999px;padding:9px 20px;font-size:16px;font-weight:600;text-decoration:none}
+.headapp:hover{text-decoration:underline}
+.chero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,24vw,300px);column-gap:32px;align-content:center;padding-block:clamp(8px,3vw,40px) clamp(88px,10vw,136px)}
+.chero-grid>*{grid-column:1}
+.chero-grid h1{grid-row:1}.day{grid-row:2}.stale-note{grid-row:3}.answer{grid-row:4}.who{grid-row:5}.extra{grid-row:6}
+.chero-grid .mascot{grid-column:2;grid-row:1/7;align-self:center}
+.chero h1{font-size:clamp(21px,2.6vw,32px);line-height:1.2;letter-spacing:-.015em}
+.answer{font:700 clamp(40px,8vw,96px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;margin:clamp(14px,2vw,28px) 0 clamp(8px,1.4vw,16px)}
+.who{font-size:clamp(18px,2.2vw,26px);font-weight:600;line-height:1.35}
+.when{font-size:clamp(16px,1.5vw,19px);line-height:1.5;margin-top:4px}
+.stale-note{justify-self:start;margin-top:12px;background:var(--mark);color:var(--mark-fg);font-weight:600;font-size:16px;line-height:1.4;padding:8px 14px;border-radius:12px}
+
+/* arkusz z prognozą zachodzi na pas */
+.sheet{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3.4vw,44px);margin-top:clamp(-96px,-7vw,-64px);box-shadow:0 24px 60px -30px var(--shadow)}
+.sheet h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:16px}
+.gr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:10px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}
+.n3 .gr{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
+.n2 .gr{grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr))}
+.n1 .gr{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.gr.head,.ct.head{border:0;padding-block:0 8px;font-weight:600;font-size:16px;color:var(--muted)}
+.head>span:not(.gname){text-align:center}
+.head>span:nth-child(2){color:var(--fg)}
+.gname b{display:block;font-size:20px;font-weight:600;line-height:1.3}
+.gname small{display:block;font-size:15px;color:var(--muted);line-height:1.4}
+.short,.abs{display:none}
+.stale .rel{display:none}.stale .abs{display:inline}
+.old .mascot,.old .extra{display:none}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:68px;border-radius:14px;padding:8px 6px;text-align:center}
+.cell b{font-size:16px;font-weight:600;line-height:1.2}
+.cell.lv0{background:#E3F3EC;color:#17503B}
+.cell.off{border:1px dashed var(--line-strong);color:var(--muted)}
+.cell.none{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);border:1px solid var(--line-strong);color:var(--muted)}
+.cell.off b,.cell.none b{font-weight:500;font-size:15px}
+@media (prefers-color-scheme:dark){.cell.lv0{background:#12261F;color:#B2EBD3;border:1px solid #24463A}}
+.pips{display:flex;gap:3px}
+.pips i{width:12px;height:7px;border-radius:4px;border:1.5px solid currentColor;opacity:.75}
+.pips i.on{background:currentColor;opacity:1}
+.also{font-size:16px;line-height:1.55;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.also+.also{border:0;padding-top:0;margin-top:10px}
+.also b{color:var(--fg);font-weight:600}
+.source{font-size:14px;line-height:1.5;color:var(--muted);margin-top:16px}
+
+/* strona zbiorcza: cały wiersz prowadzi do miasta */
+.citytable{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.citytable ul{list-style:none;margin:0;padding:0}
+.ct{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center;padding-block:10px;border-top:1px solid var(--line);text-decoration:none}
+.d1 .ct{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.ct.head{border:0}
+.ct .gname b{font-size:18px}
+.ct .cell{min-height:52px;gap:5px;padding:6px 4px}.ct .cell b{font-size:15px}
+.ct:hover .gname b{text-decoration:underline}
+
+/* poza sezonem */
+.next{list-style:none;margin:0;padding:0}
+.next li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;padding-block:14px;border-top:1px solid var(--line);align-items:baseline}
+.next span{color:var(--muted);font-size:16px}
+.next b{font-size:19px;font-weight:600;line-height:1.35}
+
+/* aplikacja: wiadomość złożona z prawdziwej prognozy */
+.appband{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"text shot" "cta shot";column-gap:clamp(32px,5vw,72px);background:linear-gradient(150deg,var(--hero-a),var(--hero-b));color:var(--on-hero);border-radius:28px;overflow:hidden;margin-top:clamp(32px,5vw,64px);padding:0 clamp(24px,5vw,64px)}
+.appband-text{grid-area:text;align-self:end;padding-top:clamp(28px,5vw,64px)}
+.appband-cta{grid-area:cta;padding-bottom:clamp(28px,5vw,64px)}
+.appband-shot{grid-area:shot;margin:0;padding-top:clamp(28px,5vw,64px);position:relative;height:500px}
+.appband h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;text-wrap:balance}
+.appband-text p{font-size:18px;line-height:1.55;margin-top:14px}
+.appband ul{list-style:none;margin:22px 0 0;padding:0;font-size:17px;line-height:1.45}
+.appband li{position:relative;padding:5px 0 5px 28px}
+.appband li::before{content:"";position:absolute;left:3px;top:12px;width:13px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.appband .actions{margin-top:26px}
+.appband .btn,.appband .badge-soon{padding:14px 24px}
+.appband .soon{font-size:16px;margin-top:14px}
+.appband .more{display:inline-block;margin-top:18px;padding-block:4px;font-weight:600}
+.appband figcaption{font-size:15px;font-weight:600;margin-bottom:10px}
+.push{position:relative;z-index:1;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:#fff;color:#12211F;border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+.push img{border-radius:11px}
+.push p{font-size:16px;line-height:1.4}
+.push b{font-weight:600}.push .push-top{color:#3F5356;font-size:13px}
+.phone{width:270px;margin:-26px auto 0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+
+/* kalendarz */
+.cal,.cities{padding-top:clamp(48px,7vw,88px)}
+.cal h2,.cities h2{margin-bottom:10px}
+.calbox{margin-top:24px}
+.calrow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;min-height:38px}
+.calrow b{font-weight:500;font-size:16px}
+.calrow.on b{font-weight:600}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:14px;color:var(--muted);text-align:center}
+.months .now{color:var(--fg);font-weight:600}
+.track{position:relative;display:block;height:38px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/12));border-right:1px solid var(--line)}
+.track i{position:absolute;top:11px;height:16px;border-radius:8px;background:#8FB9B3}
+.calrow.on .track i{background:var(--accent)}
+.track u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#E02456}
+.calnote{font-size:14px;color:var(--muted);margin:10px 0 0 116px;display:flex;align-items:center;gap:8px}
+.calnote u{width:2px;height:14px;background:#E02456}
+@media (prefers-color-scheme:dark){.track i{background:#3F6B67}.track u,.calnote u{background:#FF5C84}}
+
+.cities ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:0 24px}
+.cities a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.cities a:hover{color:var(--accent);text-decoration:underline}
+.data .legal{font-size:13px;line-height:1.5}
+
+@media (max-width:760px){
+.headapp{display:none}
+.long{display:none}.short{display:inline}
+.appband{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "shot" "cta"}
+.appband-shot{height:auto;padding-top:24px}
+.phone{display:none}
+.appband .actions>*{flex:1 1 220px;text-align:center}
+.gr{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:14px}
+.n3 .gr{grid-template-columns:repeat(3,minmax(0,1fr))}.n2 .gr{grid-template-columns:repeat(2,minmax(0,1fr))}.n1 .gr{grid-template-columns:minmax(0,1fr)}
+.gr .gname{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+.gr.head .gname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gr.head{padding-block:0 6px}
+.gr .cell{min-height:60px;padding:6px 3px;border-radius:12px}
+.gr .cell b{font-size:14px}.gr .cell.off b,.gr .cell.none b{font-size:13px}
+.pips i{width:9px;height:6px}
+.sheet{border-radius:22px;padding:18px 14px;margin-inline:-8px}
+.sheet h2{padding-inline:2px}
+.ct{gap:6px;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr))}.ct .cell b{font-size:14px}
+.calrow{grid-template-columns:82px minmax(0,1fr)}.calnote{margin-left:94px}
+.rest{display:none}
+}
+@media (max-width:900px){.citytable{grid-template-columns:minmax(0,1fr)}.ctcol+.ctcol .head{display:none}}
+/* wąski telefon: maskotka stoi tylko obok odpowiedzi, reszta tekstu ma całą szerokość */
+@media (max-width:520px){
+.chero-grid{grid-template-columns:minmax(0,1fr) 116px;column-gap:12px}
+.chero-grid>*{grid-column:1/-1}
+.chero-grid .answer{grid-column:1}
+.chero-grid .mascot{grid-column:2;grid-row:4}
+}
+@media (max-width:420px){.next li{grid-template-columns:minmax(0,1fr)}.crumb{font-size:15px}.crumb .brand{font-size:17px}}

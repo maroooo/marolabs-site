@@ -1,0 +1,65 @@
+# Publikacja marolabs.pl: pliki strony i świeża prognoza dla miast (generator/build.mjs, spakowany z repozytorium aplikacji).
+# Ten plik i cała zawartość strony powstają w repozytorium aplikacji (npm run site:pack); zmiany wprowadzaj tam.
+name: strony
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Godziny UTC. Nowy dzień w Polsce zaczyna się o 22:00 (lato) albo 23:00 (zima); prognoza CAMS odświeża się ok. 11:40.
+  # Kilka terminów, bo GitHub opóźnia albo pomija zaplanowane uruchomienia. Każde buduje całość od nowa.
+  schedule:
+    - cron: '7 22 * * *'
+    - cron: '7 23 * * *'
+    - cron: '37 2 * * *'
+    - cron: '37 5 * * *'
+    - cron: '53 11 * * *'
+    - cron: '37 14 * * *'
+    - cron: '17 4 1 * *'
+permissions:
+  contents: read
+concurrency:
+  group: strony
+  cancel-in-progress: false
+jobs:
+  publikacja:
+    if: github.event.schedule != '17 4 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Kopia plików strony
+        run: rsync -a --exclude .git --exclude .github --exclude generator ./ "$RUNNER_TEMP/strona/"
+      # błąd pobierania albo brak danych przerywa publikację: zostaje poprzednia wersja, która od następnego dnia sama mówi, że jest nieaktualna
+      - name: Prognoza dla miast
+        run: node generator/build.mjs "$RUNNER_TEMP/strona"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/strona
+      - id: deploy
+        uses: actions/deploy-pages@v5
+  # GitHub wyłącza harmonogram w publicznym repozytorium po 60 dniach bez aktywności, więc raz w miesiącu powstaje mały commit
+  aktywnosc:
+    if: github.event.schedule == '17 4 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          date -u +%F > .github/ostatnia-aktywnosc.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .github/ostatnia-aktywnosc.txt
+          git commit -m 'chore: comiesięczny ślad aktywności (harmonogram stron)'
+          git push
