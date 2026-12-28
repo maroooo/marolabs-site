@@ -140,12 +140,18 @@
 
 <script>
   // Adresy sklepów uzupełnij po publikacji (puste = „Wkrótce”). Wtedy pojawia się przycisk, a po Google Play znikają zapisy do testów.
-  // Stąd biorą je też strony „Co dziś pyli w …” (generator czyta te dwie linie, nie zmieniaj ich zapisu).
+  // Stąd biorą je też strony „Co dziś pyli w …” (generator czyta te trzy linie z „var”, nie zmieniaj ich zapisu).
   // Google Play: https://play.google.com/store/apps/details?id=pl.marolabs.pylki
   // App Store: https://apps.apple.com/app/id<numer aplikacji z App Store Connect>
   var PLAY_URL = '';
   var APP_STORE_URL = '';
+  // numer dostawcy z linku kampanii w App Store Connect (jak w pobierz/index.html); pusty = App Store nie rozróżnia kanałów
+  var APPLE_PT = '';
   (function () {
+    // sklep pokazuje nam zbiorczą liczbę wejść lub pobrań z tej strony; tutaj niczego nie liczymy
+    var utm = 'utm_source=strona&utm_campaign=pylki';
+    var play = PLAY_URL && PLAY_URL + '&' + utm + '&referrer=' + encodeURIComponent(utm);
+    var ios = APP_STORE_URL && APPLE_PT ? APP_STORE_URL + '?pt=' + APPLE_PT + '&ct=strona&mt=8' : APP_STORE_URL;
     var byId = function (id) { return document.getElementById(id); };
     var soon = [];
     function store(id, name, url) {
@@ -153,8 +159,8 @@
       byId(id).href = url;
       byId(id).hidden = false;
     }
-    store('play', 'Google Play', PLAY_URL);
-    store('appstore', 'App Store', APP_STORE_URL);
+    store('play', 'Google Play', play);
+    store('appstore', 'App Store', ios);
     byId('soon').textContent = 'Wkrótce w ' + soon.join(' i ');
     byId('soon').hidden = soon.length === 0;
     byId('tester').hidden = byId('tester-note').hidden = PLAY_URL !== '';

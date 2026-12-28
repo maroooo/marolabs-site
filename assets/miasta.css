@@ -105,9 +105,23 @@
 .push b{font-weight:600}.push .push-top{color:#3F5356;font-size:13px}
 .phone{width:270px;margin:-26px auto 0;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
 
+/* minione sezony */
+.histgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 clamp(32px,5vw,72px);margin-top:20px}
+.hist table{width:100%;border-collapse:collapse;table-layout:fixed;align-self:start}
+.hist thead td{width:26%}
+.hist th,.hist td{text-align:left;vertical-align:top;font-weight:400;padding:12px 20px 12px 0;border-top:1px solid var(--line)}
+.hist thead th,.hist thead td{border:0;padding-block:0 8px;font-weight:600;font-size:16px;color:var(--muted)}
+.hist tbody th{font-weight:600;font-size:18px;line-height:1.4}
+.hist td b{display:block;font-size:18px;font-weight:600;line-height:1.4}
+.hist small{display:block;font-size:15px;line-height:1.4;color:var(--muted)}
+.hbar{display:block;height:8px;margin:5px 0 6px;border-radius:4px;background:var(--line)}
+.hbar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.hist .facts{padding-top:44px;font-size:18px;line-height:1.55}
+.facts p+p{margin-top:14px}
+
 /* kalendarz */
-.cal,.cities{padding-top:clamp(48px,7vw,88px)}
-.cal h2,.cities h2{margin-bottom:10px}
+.cal,.cities,.hist{padding-top:clamp(48px,7vw,88px)}
+.cal h2,.cities h2,.hist h2{margin-bottom:10px}
 .calbox{margin-top:24px}
 .calrow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;min-height:38px}
 .calrow b{font-weight:500;font-size:16px}
@@ -142,13 +156,14 @@
 .gr .cell{min-height:60px;padding:6px 3px;border-radius:12px}
 .gr .cell b{font-size:14px}.gr .cell.off b,.gr .cell.none b{font-size:13px}
 .pips i{width:9px;height:6px}
+.hist thead td{width:88px}.hist th,.hist td{padding-right:10px}.hist tbody th,.hist td b{font-size:16px}.hist small{font-size:14px}
 .sheet{border-radius:22px;padding:18px 14px;margin-inline:-8px}
 .sheet h2{padding-inline:2px}
 .ct{gap:6px;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr))}.ct .cell b{font-size:14px}
 .calrow{grid-template-columns:82px minmax(0,1fr)}.calnote{margin-left:94px}
 .rest{display:none}
 }
-@media (max-width:900px){.citytable{grid-template-columns:minmax(0,1fr)}.ctcol+.ctcol .head{display:none}}
+@media (max-width:900px){.histgrid{grid-template-columns:minmax(0,1fr)}.hist .facts{padding-top:16px;font-size:17px}.citytable{grid-template-columns:minmax(0,1fr)}.ctcol+.ctcol .head{display:none}}
 /* wąski telefon: maskotka stoi tylko obok odpowiedzi, reszta tekstu ma całą szerokość */
 @media (max-width:520px){
 .chero-grid{grid-template-columns:minmax(0,1fr) 116px;column-gap:12px}

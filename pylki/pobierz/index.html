@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pobierz Pyłki | MaroLabs</title>
+<!-- bez rel="canonical" i og:url: komunikatory biorą z nich adres zamiast tego, który ktoś wysłał, więc link przestałby prowadzić do sklepu -->
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://marolabs.pl/pylki/">
+<meta name="description" content="Prognoza pylenia dla Twojej okolicy, dziennik objawów i zestawienie dla lekarza. Bezpłatnie.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Pyłki: co dziś pyli w Twojej okolicy">
+<meta property="og:description" content="Prognoza pylenia dla Twojej okolicy, dziennik objawów i zestawienie dla lekarza. Bezpłatnie.">
+<meta property="og:image" content="https://marolabs.pl/assets/og-pylki.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/pylki-icon.png" type="image/png">
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -21,12 +28,21 @@
   <p class="muted" style="font-size:14px">Aplikacja nie zastępuje porady lekarza. <a class="link" href="../">Więcej o Pyłkach</a></p>
 </main>
 <script>
-  // Jeden adres dla kodu QR w zestawieniu dla lekarza (LINKS.appUrl): telefon z iOS trafia do App Store, z Androidem do Google Play,
+  // Jeden adres dla kodu QR w zestawieniu dla lekarza i „Poleć znajomym” (appUrlFrom w src/lib/links.ts): telefon z iOS trafia do App Store, z Androidem do Google Play,
   // reszta widzi oba przyciski. Adresy sklepów uzupełnij po publikacji aplikacji (puste = jeszcze nie ma), tak samo jak w ../index.html.
   // Google Play: https://play.google.com/store/apps/details?id=pl.marolabs.pylki
   // App Store: https://apps.apple.com/app/id<numer aplikacji z App Store Connect>
   var APP_STORE_URL = '';
   var PLAY_URL = '';
+  // numer dostawcy (pt=…) z linku kampanii w App Store Connect: Analytics → Campaigns; Apple pokazuje go dopiero, gdy aplikacja ma pierwsze dane
+  var APPLE_PT = '';
+
+  // Nazwa kanału z adresu (?z=pdf, ?z=polecenie, ?z=miasta) trafia do sklepu, który pokazuje nam zbiorczą liczbę wejść lub pobrań z każdego kanału.
+  // Nic tu nie zapisujemy ani nie liczymy. Bez nazwy albo z czymś innym niż małe litery: „inne”.
+  var z = (/[?&]z=([a-z]{1,20})(?:&|$)/.exec(location.search) || [])[1] || 'inne';
+  var utm = 'utm_source=' + z + '&utm_campaign=pylki';
+  if (APP_STORE_URL && APPLE_PT) APP_STORE_URL += '?pt=' + APPLE_PT + '&ct=' + z + '&mt=8';
+  if (PLAY_URL) PLAY_URL += '&' + utm + '&referrer=' + encodeURIComponent(utm);
 
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -34,7 +50,11 @@
   var ios = document.getElementById('ios'), android = document.getElementById('android'), soon = document.getElementById('soon');
   if (APP_STORE_URL) { ios.href = APP_STORE_URL; ios.hidden = false; }
   if (PLAY_URL) { android.href = PLAY_URL; android.hidden = false; }
-  if (!APP_STORE_URL && !PLAY_URL) soon.hidden = false;
+  // sklepy mogą ruszyć w różnych dniach: bez tego zdania telefon z drugim systemem widziałby tylko cudzy sklep
+  var missing = [];
+  if (!PLAY_URL) missing.push('Google Play');
+  if (!APP_STORE_URL) missing.push('App Store');
+  if (missing.length) { soon.textContent = 'Aplikacja będzie wkrótce dostępna w ' + missing.join(' i ') + '.'; soon.hidden = false; }
   // przekierowanie od razu na telefonie z jednym znanym sklepem; przyciski zostają jako zapas, gdyby przekierowanie nie zadziałało
   if (isIOS && APP_STORE_URL) location.replace(APP_STORE_URL);
   else if (isAndroid && PLAY_URL) location.replace(PLAY_URL);
