@@ -23,6 +23,7 @@
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 
+<main>
 <div class="phero">
   <header class="wrap site-header">
     <nav class="crumb" aria-label="Ścieżka">
@@ -38,20 +39,25 @@
     </nav>
   </header>
 
-  <div class="wrap hero-grid">
+  <div class="wrap hero-grid" id="tresc">
     <div class="phero-text">
       <div class="phero-id">
         <img src="../assets/pylki-icon.png" width="80" height="80" alt="Ikona aplikacji Pyłki">
         <p>Stworzone przez alergików, dla alergików.</p>
       </div>
-      <h1>Co dziś pyli w Twojej okolicy</h1>
+      <h1>Co dziś pyli w&nbsp;Twojej okolicy</h1>
       <p class="lead">Prognoza pylenia dla Twojej okolicy z dokładnością do ok. 10 km, dziennik objawów i zestawienie dla lekarza. Wieczorem cicha wiadomość o jutrze, bez żadnego ustawiania.</p>
+      <p class="status" id="soon">Wkrótce w Google Play i App Store</p>
       <div class="actions">
-        <span class="badge-soon" id="play">Wkrótce w Google Play</span>
-        <span class="badge-soon" id="appstore">Wkrótce w App Store</span>
+        <a class="btn btn--onhero" id="play" hidden>Pobierz w Google Play</a>
+        <a class="btn btn--onhero" id="appstore" hidden>Pobierz w App Store</a>
+        <a class="btn btn--onhero" id="tester" href="mailto:kontakt@marolabs.pl?subject=Testy%20aplikacji%20Py%C5%82ki%20na%20Androidzie&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Achc%C4%99%20do%C5%82%C4%85czy%C4%87%20do%20test%C3%B3w%20aplikacji%20Py%C5%82ki%20na%20Androidzie.%0D%0AAdres%20mojego%20konta%20Google%20(tego%20z%20Google%20Play)%3A%20">Dołącz do testów na Androidzie</a>
       </div>
-      <p style="margin-top:20px"><a class="link" href="co-dzis-pyli/">Co dziś pyli w Twoim mieście →</a></p>
-      <p style="margin-top:12px"><a class="link" href="#funkcje">Zobacz, co potrafi ↓</a></p>
+      <p class="note" id="tester-note">Wystarczy telefon z Androidem i konto Google. Test potrwa co najmniej 14 dni. Możesz też po prostu napisać na kontakt@marolabs.pl.</p>
+      <div class="more">
+        <a class="link" href="co-dzis-pyli/">Co dziś pyli w Twoim mieście →</a>
+        <a class="link" href="#funkcje">Zobacz, co potrafi ↓</a>
+      </div>
     </div>
     <div class="phero-shot">
       <img src="../assets/pylki-dzis.png" width="340" height="724" alt="Ekran Dziś w aplikacji Pyłki: poziom wysokie, prognoza na kolejne dni i lista pyłków">
@@ -59,7 +65,7 @@
   </div>
 </div>
 
-<main id="tresc" class="wrap">
+<div class="wrap">
   <section id="funkcje" class="feature" aria-labelledby="h-prognoza">
     <div class="feature-text">
       <p class="eyebrow">Prognoza</p>
@@ -114,6 +120,7 @@
       <p>Leszczyna, dąb, grab, buk, babka lancetowata, szczaw, komosa i nawłoć nie mają osobnej prognozy, więc pokazujemy je jako przybliżenie i wyraźnie to oznaczamy. Dla wierzby, topoli, wiązu, cisu, klonu, jesionu, platanu, sosny i pokrzywy oraz pleśni Alternaria i Cladosporium podajemy typowy sezon z kalendarzy pylenia.</p>
     </div>
   </section>
+</div>
 </main>
 
 <footer class="pfooter">
@@ -132,21 +139,26 @@
 </footer>
 
 <script>
-  // Adresy sklepów uzupełnij po publikacji (puste = „Wkrótce”). Wtedy plakietka zamienia się w przycisk.
+  // Adresy sklepów uzupełnij po publikacji (puste = „Wkrótce”). Wtedy pojawia się przycisk, a po Google Play znikają zapisy do testów.
   // Stąd biorą je też strony „Co dziś pyli w …” (generator czyta te dwie linie, nie zmieniaj ich zapisu).
   // Google Play: https://play.google.com/store/apps/details?id=pl.marolabs.pylki
   // App Store: https://apps.apple.com/app/id<numer aplikacji z App Store Connect>
   var PLAY_URL = '';
   var APP_STORE_URL = '';
-  function badge(id, url, text) {
-    var el = document.getElementById(id);
-    if (!el || !url) return;
-    var a = document.createElement('a');
-    a.className = el.className; a.href = url; a.textContent = text;
-    el.replaceWith(a);
-  }
-  badge('play', PLAY_URL, 'Pobierz w Google Play');
-  badge('appstore', APP_STORE_URL, 'Pobierz w App Store');
+  (function () {
+    var byId = function (id) { return document.getElementById(id); };
+    var soon = [];
+    function store(id, name, url) {
+      if (!url) { soon.push(name); return; }
+      byId(id).href = url;
+      byId(id).hidden = false;
+    }
+    store('play', 'Google Play', PLAY_URL);
+    store('appstore', 'App Store', APP_STORE_URL);
+    byId('soon').textContent = 'Wkrótce w ' + soon.join(' i ');
+    byId('soon').hidden = soon.length === 0;
+    byId('tester').hidden = byId('tester-note').hidden = PLAY_URL !== '';
+  })();
 </script>
 </body>
 </html>

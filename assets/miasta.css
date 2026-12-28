@@ -95,7 +95,7 @@
 .appband li{position:relative;padding:5px 0 5px 28px}
 .appband li::before{content:"";position:absolute;left:3px;top:12px;width:13px;height:6px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
 .appband .actions{margin-top:26px}
-.appband .btn,.appband .badge-soon{padding:14px 24px}
+.appband .btn{padding:14px 24px}
 .appband .soon{font-size:16px;margin-top:14px}
 .appband .more{display:inline-block;margin-top:18px;padding-block:4px;font-weight:600}
 .appband figcaption{font-size:15px;font-weight:600;margin-bottom:10px}

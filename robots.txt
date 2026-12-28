@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /pylki/pobierz/
 
 Sitemap: https://marolabs.pl/sitemap.xml
